@@ -3,6 +3,10 @@ import { MapContainer, TileLayer, CircleMarker, Popup } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import { gsap } from 'gsap';
 import { mockDestinations } from '../data/mock';
+import { destinationAPI } from '../services/api';
+import { useAPI } from '../hooks/useAPI';
+import LoadingSpinner from './LoadingSpinner';
+import ErrorMessage from './ErrorMessage';
 import { MapPin } from 'lucide-react';
 
 const Heatmap = () => {
