@@ -106,26 +106,32 @@ const Heatmap = () => {
           </div>
 
           <div className="p-6 bg-slate-50 border-t border-slate-200">
-            <div className="flex items-center justify-center gap-8 flex-wrap">
-              <div className="flex items-center gap-2">
-                <div className="w-4 h-4 rounded-full bg-emerald-500"></div>
-                <span className="text-sm text-slate-700">90%+ popularity</span>
+            <div className="flex items-center justify-between flex-wrap gap-4">
+              <div className="flex items-center gap-8 flex-wrap">
+                <div className="flex items-center gap-2">
+                  <div className="w-4 h-4 rounded-full bg-emerald-500"></div>
+                  <span className="text-sm text-slate-700">90%+ popularity</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-4 h-4 rounded-full bg-blue-500"></div>
+                  <span className="text-sm text-slate-700">80-89% popularity</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-4 h-4 rounded-full bg-amber-500"></div>
+                  <span className="text-sm text-slate-700">70-79% popularity</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-4 h-4 rounded-full bg-red-500"></div>
+                  <span className="text-sm text-slate-700">Below 70%</span>
+                </div>
               </div>
-              <div className="flex items-center gap-2">
-                <div className="w-4 h-4 rounded-full bg-blue-500"></div>
-                <span className="text-sm text-slate-700">80-89% popularity</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <div className="w-4 h-4 rounded-full bg-amber-500"></div>
-                <span className="text-sm text-slate-700">70-79% popularity</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <div className="w-4 h-4 rounded-full bg-red-500"></div>
-                <span className="text-sm text-slate-700">Below 70%</span>
+              <div className="text-sm text-slate-500">
+                {displayDestinations.length} destinations
               </div>
             </div>
           </div>
-        </div>
+          </div>
+        )}
       </div>
     </section>
   );
