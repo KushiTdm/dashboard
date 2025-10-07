@@ -1,0 +1,83 @@
+// Prisma Schema pour Travel & Booking Analytics Dashboard
+
+generator client {
+  provider             = "prisma-client-py"
+  recursive_type_depth = 5
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Modèle pour les destinations
+model Destination {
+  id           String   @id @default(uuid())
+  name         String
+  country      String
+  lat          Float
+  lng          Float
+  popularity   Int
+  averageCost  Int
+  monthlyRent  Int
+  foodCost     Int
+  transportCost Int
+  imageUrl     String?
+  description  String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  flights      Flight[]
+  costs        CostOfLiving[]
+
+  @@index([popularity])
+  @@index([country])
+}
+
+// Modèle pour les vols
+model Flight {
+  id            String   @id @default(uuid())
+  destinationId String
+  destination   Destination @relation(fields: [destinationId], references: [id], onDelete: Cascade)
+  origin        String
+  airline       String
+  price         Float
+  duration      String
+  stops         Int
+  departureTime String
+  arrivalTime   String
+  isDirect      Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([price])
+  @@index([origin])
+  @@index([destinationId])
+}
+
+// Modèle pour le coût de la vie détaillé
+model CostOfLiving {
+  id            String   @id @default(uuid())
+  destinationId String
+  destination   Destination @relation(fields: [destinationId], references: [id], onDelete: Cascade)
+  category      String   // "housing", "food", "transport", etc.
+  itemName      String   // "Studio Apartment", "Local Restaurant", etc.
+  cost          Float
+  currency      String   @default("USD")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([destinationId])
+  @@index([category])
+}
+
+// Modèle pour les statistiques globales
+model Analytics {
+  id              String   @id @default(uuid())
+  totalDestinations Int   @default(0)
+  totalFlights    Int      @default(0)
+  avgFlightPrice  Float    @default(0)
+  mostPopularDestination String?
+  lastUpdated     DateTime @updatedAt
+  createdAt       DateTime @default(now())
+}
