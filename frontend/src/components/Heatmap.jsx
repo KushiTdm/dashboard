@@ -34,6 +34,9 @@ const Heatmap = () => {
     return (popularity / 100) * 25 + 10;
   };
 
+  // Utiliser les données de l'API ou fallback sur mock data
+  const displayDestinations = destinations || mockDestinations;
+
   return (
     <section id="heatmap" className="min-h-screen py-24 bg-gradient-to-b from-white to-slate-50" ref={containerRef}>
       <div className="container mx-auto px-6">
@@ -46,23 +49,28 @@ const Heatmap = () => {
             Popular Destinations Heatmap
           </h2>
           <p className="text-lg text-slate-600 max-w-2xl mx-auto">
-            Explore the world's most sought-after travel destinations based on real-time popularity data
+            Explore the world's most sought-after travel destinations based on real-time data
           </p>
         </div>
 
-        <div className="bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-200">
-          <div className="h-[600px] relative">
-            <MapContainer
-              center={[20, 0]}
-              zoom={2}
-              className="h-full w-full"
-              scrollWheelZoom={false}
-            >
-              <TileLayer
-                attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-                url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-              />
-              {mockDestinations.map((destination, index) => (
+        {loading ? (
+          <LoadingSpinner message="Loading destinations..." />
+        ) : error ? (
+          <ErrorMessage message={error} onRetry={refetch} />
+        ) : (
+          <div className="bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-200">
+            <div className="h-[600px] relative">
+              <MapContainer
+                center={[20, 0]}
+                zoom={2}
+                className="h-full w-full"
+                scrollWheelZoom={false}
+              >
+                <TileLayer
+                  attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+                  url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                />
+                {displayDestinations.map((destination, index) => (
                 <CircleMarker
                   key={destination.id}
                   center={[destination.lat, destination.lng]}
