@@ -11,6 +11,7 @@ import { MapPin } from 'lucide-react';
 
 const Heatmap = () => {
   const containerRef = useRef(null);
+  const { data: destinations, loading, error, refetch } = useAPI(destinationAPI.getAll, null, []);
 
   useEffect(() => {
     if (containerRef.current) {
